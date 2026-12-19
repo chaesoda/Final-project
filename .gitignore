@@ -1,0 +1,19 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+.vs/
+.idea/
+*.csproj
+*.sln
+*.apk
+*.aab
+.vscode/
+*.slnx
+
+# 작업 메모 (로컬 전용, 저장소에 올리지 않음)
+CLAUDE.md

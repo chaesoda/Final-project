@@ -1,0 +1,73 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- 조작 방법 창 (UI_Spec 5-2, Design/Controls.dc.html). 타이틀 화면과 게임 메뉴가 같이 쓴다 (ui:Instance) -->
+    <Style src="Clear.uss" />
+    <Style src="Window.uss" />
+    <ui:VisualElement name="controls-overlay" class="win-overlay">
+        <ui:VisualElement class="win-ring">
+            <ui:VisualElement class="win-card controls-card">
+                <ui:Button name="controls-x" class="win-x">
+                    <ui:VisualElement class="win-x-line win-x-line--a" picking-mode="Ignore" />
+                    <ui:VisualElement class="win-x-line win-x-line--b" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Label text="조작 방법" class="jua win-title controls-title" />
+                <ui:VisualElement class="controls-cols">
+                    <ui:VisualElement class="controls-col controls-col--left">
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="WASD" class="jua controls-key" />
+                            <ui:Label text="이동" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="마우스" class="jua controls-key" />
+                            <ui:Label text="둘러보기" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="Shift / C" class="jua controls-key" />
+                            <ui:Label text="달리기 / 살금살금" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="좌클릭 유지" class="jua controls-key" />
+                            <ui:Label text="먼지 털기·문지르기" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="1 / 2" class="jua controls-key" />
+                            <ui:Label text="먼지떨이 / 스펀지" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="controls-col controls-col--right">
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="E" class="jua controls-key" />
+                            <ui:Label text="물건 집기·놓기, 커튼 열기" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="마우스 휠" class="jua controls-key" />
+                            <ui:Label text="들고 있는 물건 돌리기" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="F 꾹" class="jua controls-key" />
+                            <ui:Label text="고양이 쓰다듬기" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="H" class="jua controls-key" />
+                            <ui:Label text="남은 곳 힌트" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                        <ui:VisualElement class="controls-row">
+                            <ui:Label text="Esc" class="jua controls-key" />
+                            <ui:Label text="메뉴 열기·커서 풀기" class="controls-desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dash" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="controls-ok" text="알겠어요" class="main-btn jua controls-ok" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

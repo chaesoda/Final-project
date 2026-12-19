@@ -1,0 +1,180 @@
+/* 인게임 HUD. 값은 Design/Main.dc.html의 style 값 (축소 전 px).
+   화면 위치(구석 여백)는 디자인 화면에서 실제로 보이는 거리와 같도록 ÷0.85 한 값을 쓴다 (24 → 28, 34 → 40, 82 → 96).
+   대체: box-shadow → 바깥 링 요소, 그라데이션 버튼 → 단색 + 아래 테두리 4px, 점선 → 짧은 막대를 이어 붙임(UIHud) */
+
+/* ---- 공통 ---- */
+.hud-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    -unity-font-definition: url("Fonts/GowunDodum-Regular SDF.asset");
+    color: #5C4A3A;
+}
+.jua { -unity-font-definition: url("Fonts/Jua-Regular SDF.asset"); }
+.icon { flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
+.icon-box { width: 22px; height: 22px; background-image: url("Icons/icon-box.png"); }
+.icon-cat-doodle { width: 34px; height: 22px; background-image: url("Icons/icon-cat-doodle.png"); opacity: 0.55; align-self: center; }
+.icon-hint { width: 20px; height: 20px; background-image: url("Icons/icon-hint.png"); }
+.icon-menu { width: 24px; height: 24px; background-image: url("Icons/icon-menu.png"); }
+.icon-bell { width: 16px; height: 16px; background-image: url("Icons/icon-bell.png"); }
+.icon-duster { width: 34px; height: 34px; background-image: url("Icons/icon-duster.png"); }
+.icon-sponge { width: 34px; height: 34px; background-image: url("Icons/icon-sponge.png"); }
+
+/* 점선 (UIHud가 안에 짧은 막대를 채운다) */
+.dash { flex-direction: row; justify-content: space-between; height: 2px; overflow: hidden; }
+.dash-seg { width: 6px; height: 2px; background-color: #D6E0C2; flex-shrink: 0; }
+
+/* ---- 청소 목록 카드 (왼쪽 위 24, 34) ---- */
+.card-ring {
+    position: absolute;
+    padding: 5px;
+    background-color: #EEF3E2;
+    border-radius: 23px;
+}
+.checklist { left: 23px; top: 35px; }
+.card {
+    width: 280px;
+    padding: 24px 20px 16px 20px;
+    background-color: #FFFBF0;
+    border-width: 2.5px;
+    border-color: #9DB57A;
+    border-radius: 18px;
+}
+.mb11 { margin-bottom: 11px; }   /* gap: 11px 대신 (USS에 gap·:last-child 없음) */
+.card-title {
+    font-size: 21px;
+    letter-spacing: 0.8px;
+    color: #5E7A3E;
+    -unity-text-align: middle-center;
+    padding: 0; margin-top: 0;
+}
+.zone-list { }
+.zone-row { }
+.zone-head { flex-direction: row; justify-content: space-between; margin-bottom: 5px; }
+.zone-name { font-size: 14px; padding: 0; margin: 0; }
+.zone-pct { font-size: 14px; color: #5E7A3E; padding: 0; margin: 0; }
+.bar {
+    height: 10px;
+    border-radius: 5px;   /* 999px는 UI Toolkit에서 렌즈 모양으로 그려져서 높이의 절반으로 */
+    background-color: #EEF3E2;
+    border-width: 1.5px;
+    border-color: #C9D8B0;
+    overflow: hidden;
+}
+.bar-fill { height: 100%; width: 0%; border-radius: 4px; background-color: #8FA868; }
+.bar-fill--done { background-color: #E8C06A; }
+
+.arrange-row { flex-direction: row; align-items: center; }
+.arrange-label { font-size: 15px; margin-left: 8px; padding: 0; }
+.arrange-count { font-size: 21px; color: #5E7A3E; margin-left: auto; padding: 0; }
+
+/* ---- 초록 버튼 (메뉴, 힌트) ---- */
+.green-btn {
+    position: absolute;
+    margin: 0;
+    height: 50px;
+    border-radius: 16px;
+    background-color: #9BB672;
+    border-width: 2px;
+    border-bottom-width: 4px;
+    border-color: #6F8D4C;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.green-btn:hover { background-color: #A9C27F; }
+.green-btn:active { background-color: #8BA862; }
+.menu-button { right: 28px; top: 28px; width: 50px; padding: 0; }
+.hint-button { right: 96px; top: 28px; padding: 0 14px; }
+.hint-text { font-size: 17px; color: #FFFFFF; margin-left: 6px; padding: 0; }
+.hint-key {
+    font-size: 13px;
+    color: #FFFFFF;
+    margin-left: 6px;
+    padding: 0 7px;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.85);
+    border-radius: 6px;
+}
+
+/* ---- 조준점·안내 ---- */
+.crosshair {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 9px; height: 9px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border-width: 2px;
+    border-color: #6F8D4C;
+}
+.prompt {
+    position: absolute;
+    left: 50%; top: 50%;
+    translate: -50% 0;
+    margin-top: 20px;
+    padding: 5px 14px;
+    border-radius: 15px;
+    background-color: #FFFBF0;
+}
+.prompt-text { font-size: 16px; color: #5C4A3A; padding: 0; margin: 0; -unity-text-align: middle-center; }
+.prompt--hidden { display: none; }
+
+/* ---- 분홍 카드 (말풍선·토스트) ---- */
+.pink-card {
+    background-color: #FFF7F4;
+    border-width: 2px;
+    border-color: #E9AFAB;
+    border-bottom-width: 4px;   /* 0 4px 0 그림자 대신 */
+    border-radius: 20px;
+}
+.toast {
+    position: absolute;
+    left: 50%; top: 40px;
+    translate: -50% 0;
+    padding: 10px 22px;
+}
+.toast-text { font-size: 18px; color: #5C4A3A; padding: 0; margin: 0; -unity-text-align: middle-center; }
+
+.bubble {
+    position: absolute;
+    min-width: 144px;
+    height: 61px;
+    padding: 8px 14px 12px 14px;
+    align-items: center;
+    translate: -50% -100%;
+}
+.bubble-bell {
+    position: absolute;
+    left: -12px; top: -12px;
+    width: 32px; height: 32px;
+    border-radius: 16px;
+    background-color: #EFA9A5;
+    align-items: center;
+    justify-content: center;
+}
+.bubble-title { font-size: 12px; letter-spacing: 0.7px; color: #D9817C; padding: 0; margin: 0; }
+.bubble-text { font-size: 18px; color: #5C4A3A; margin: 4px 0 0 0; padding: 0; white-space: nowrap; }
+
+/* ---- 도구 독 (왼쪽 아래 24, 24) ---- */
+.tool-dock {
+    position: absolute;
+    left: 28px; bottom: 28px;
+    flex-direction: row;
+    padding: 8px;
+    background-color: #FFFBF0;
+    border-width: 2.5px;
+    border-color: #D8C9AE;
+    border-radius: 22px;
+}
+.tool-slot {
+    width: 96px; height: 84px;
+    padding-top: 8px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background-color: rgba(0, 0, 0, 0);
+}
+.tool-slot--on { background-color: #EEF3E2; }
+.tool-key { position: absolute; left: 9px; top: 5px; font-size: 12px; color: #B9A88C; padding: 0; margin: 0; }
+.tool-label { font-size: 13px; letter-spacing: 0.4px; color: #8C7A64; margin: 3px 0 0 0; padding: 0; }
+.tool-slot--on .tool-label { color: #5E7A3E; }

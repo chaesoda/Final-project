@@ -1,0 +1,68 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- 클리어 화면. 디자인 원본: Design/Clear.dc.html (1280×720) -->
+    <Style src="Clear.uss" />
+    <ui:VisualElement name="clear-root" class="clear-root">
+
+        <!-- 반짝이 장식 3개 -->
+        <ui:VisualElement name="sparkle-0" class="sparkle sparkle-0" picking-mode="Ignore" />
+        <ui:VisualElement name="sparkle-1" class="sparkle sparkle-1" picking-mode="Ignore" />
+        <ui:VisualElement name="sparkle-2" class="sparkle sparkle-2" picking-mode="Ignore" />
+
+        <!-- 제목 + 리본 -->
+        <ui:VisualElement class="title-group" picking-mode="Ignore">
+            <ui:Label text="정리 완료" class="clear-title jua" picking-mode="Ignore" />
+            <ui:Label name="stage-name" text="거실" class="ribbon jua" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- 점수 카드 (바깥 링 6px) -->
+        <ui:VisualElement class="score-ring" picking-mode="Ignore">
+            <ui:VisualElement class="score-card" picking-mode="Ignore">
+                <ui:VisualElement name="stars" class="stars mb14" picking-mode="Ignore">
+                    <ui:VisualElement name="star-0" class="star" picking-mode="Ignore" />
+                    <ui:VisualElement name="star-1" class="star" picking-mode="Ignore" />
+                    <ui:VisualElement name="star-2" class="star" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="score-row mb14" picking-mode="Ignore">
+                    <ui:Label text="코지 점수" class="score-sub jua" picking-mode="Ignore" />
+                    <ui:Label name="score-value" text="85" class="score-value jua" picking-mode="Ignore" />
+                    <ui:Label text="/ 100" class="score-sub jua" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dash mb14" picking-mode="Ignore" />
+                <ui:VisualElement class="detail-list mb14" picking-mode="Ignore">
+                    <ui:VisualElement class="detail-row" picking-mode="Ignore">
+                        <ui:VisualElement class="detail-left" picking-mode="Ignore">
+                            <ui:Label text="청소 완성도" class="detail-name" picking-mode="Ignore" />
+                            <ui:Label name="clean-sub" text="· 진행률 100%" class="detail-sub" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="clean-score" text="55 / 55" class="detail-score jua" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="detail-row detail-row--second" picking-mode="Ignore">
+                        <ui:VisualElement class="detail-left" picking-mode="Ignore">
+                            <ui:Label text="정리 정확도" class="detail-name" picking-mode="Ignore" />
+                            <ui:Label name="arrange-sub" text="· 딱 맞게 11" class="detail-sub" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="arrange-score" text="30 / 45" class="detail-score jua" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dash mb14" picking-mode="Ignore" />
+                <ui:VisualElement name="icon-cat-doodle" class="icon-cat-doodle" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 고양이의 한마디 (분홍 메모, 7° 기울임) -->
+        <ui:VisualElement name="cat-memo" class="cat-memo" picking-mode="Ignore">
+            <ui:VisualElement class="memo-bell" picking-mode="Ignore">
+                <ui:VisualElement name="icon-bell" class="memo-bell-icon" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label text="고양이의 한마디" class="memo-title jua" picking-mode="Ignore" />
+            <ui:Label name="memo-text" text="별 세 개까지 5점!&#10;딱 맞게 놓아 봐냥" class="memo-text jua" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- 버튼 -->
+        <ui:VisualElement class="button-row">
+            <ui:Button name="look-button" text="방 둘러보기" class="sub-btn jua" />
+            <ui:Button name="retry-button" text="다시 하기" class="main-btn jua" />
+            <ui:Button name="title-button" text="타이틀로" class="sub-btn jua" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

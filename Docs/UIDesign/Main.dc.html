@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>인게임 HUD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Gowun+Dodum&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5E7A3E}a:hover{color:#46602C}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #F3ECE2; font-family: 'Gowun Dodum', sans-serif; color: #5C4A3A">
+
+<div aria-hidden="true" style="position: absolute; left: 330px; top: 40px; width: 360px; height: 360px; border-radius: 8px; background: linear-gradient(180deg, #B8A9D4 0%, #E9B3B4 55%, #F6CB95 100%); box-shadow: 0 0 0 10px #FBF8F3"></div>
+<div aria-hidden="true" style="position: absolute; left: 505px; top: 40px; width: 10px; height: 360px; background: #FBF8F3"></div>
+<div aria-hidden="true" style="position: absolute; left: 290px; top: 20px; width: 90px; height: 420px; border-radius: 0 0 18px 18px; background: rgba(255,255,255,0.72)"></div>
+<div aria-hidden="true" style="position: absolute; left: 640px; top: 20px; width: 90px; height: 420px; border-radius: 0 0 18px 18px; background: rgba(255,255,255,0.72)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 280px; background: repeating-linear-gradient(90deg, #E8D6BC 0 178px, #DEC9AB 178px 180px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 330px; top: 500px; width: 560px; height: 150px; border-radius: 50%; background: #FAF5EE"></div>
+<div aria-hidden="true" style="position: absolute; left: 120px; top: 360px; width: 380px; height: 150px; border-radius: 46px 46px 22px 22px; background: #FBF6EE; box-shadow: inset 0 -16px 0 #EFE6D8"></div>
+<div aria-hidden="true" style="position: absolute; left: 820px; top: 420px; width: 420px; height: 96px; border-radius: 10px; background: #D9BE98; box-shadow: inset 0 -10px 0 #C9AA80"></div>
+<div aria-hidden="true" style="position: absolute; left: 870px; top: 240px; width: 300px; height: 170px; border-radius: 6px; background: #3E3A38; border: 5px solid #2E2B29"></div>
+<div aria-hidden="true" style="position: absolute; left: 1186px; top: 380px; width: 40px; height: 40px; border-radius: 50%; background: #FFE9C4; box-shadow: 0 0 40px 18px rgba(255,214,150,0.55)"></div>
+<div aria-hidden="true" style="position: absolute; left: 600px; top: 560px; width: 40px; height: 12px; border-radius: 50%; background: #8A7A6A; opacity: 0.45"></div>
+<div aria-hidden="true" style="position: absolute; left: 720px; top: 590px; width: 56px; height: 20px; border-radius: 50%; background: #8A7A6A; opacity: 0.35"></div>
+
+
+
+
+<div aria-hidden="true" style="position: absolute; left: 636px; top: 356px; width: 5px; height: 5px; border-radius: 50%; background: #FFFFFF; border: 2px solid #6F8D4C"></div>
+
+<div style="position: absolute; left: 661px; top: 287px; transform: scale(0.85); transform-origin: bottom left; width: 144px; box-sizing: border-box; padding: 12px 14px 12px; background: #FFF7F4; border: 2px solid #E9AFAB; box-shadow: 0 4px 0 rgba(233,175,171,0.45); text-align: center; border-radius: 20px; height: 61px; padding-top: 8px">
+<div style="position: absolute; left: -12px; top: -12px; width: 32px; height: 32px; border-radius: 50%; background: #EFA9A5; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0z"></path></svg>
+</div>
+<div style="font-family: 'Jua', sans-serif; font-size: 12px; letter-spacing: 0.06em; color: #D9817C">정리 힌트</div>
+<div style="margin-top: 4px; font-family: 'Jua', sans-serif; font-size: 18px; color: #5C4A3A">조금 왼쪽!</div>
+</div>
+
+<div style="position: absolute; left: 24px; top: 34px; transform: scale(0.85); transform-origin: top left; width: 280px; box-sizing: border-box; padding: 24px 20px 16px; background: #FFFBF0; border: 2.5px solid #9DB57A; border-radius: 18px; box-shadow: 0 0 0 5px #EEF3E2, 0 6px 16px rgba(94,122,62,0.18); display: flex; flex-direction: column; gap: 11px">
+
+<div style="display: flex; align-items: center; justify-content: center; gap: 8px">
+<h1 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px; letter-spacing: 0.04em; color: #5E7A3E">거실 청소</h1>
+</div>
+<div style="border-top: 2px dashed #D6E0C2"></div>
+<sc-for list="{{zones}}" as="z" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; font-family: &quot;Jua&quot;"><span>{{z.name}}</span><span style="font-family: 'Jua', sans-serif; color: #5E7A3E">{{z.label}}</span></div>
+<div style="height: 10px; border-radius: 999px; background: #EEF3E2; border: 1.5px solid #C9D8B0; overflow: hidden"><div style="{{z.barStyle}}"></div></div>
+</div>
+</sc-for>
+<div style="border-top: 2px dashed #D6E0C2"></div>
+<div style="display: flex; align-items: center; gap: 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6F8D4C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"></path><path d="M3 8l9 4 9-4M12 12v9"></path></svg>
+<span style="font-size: 15px; font-family: &quot;Jua&quot;">정리한 물건</span>
+<span style="margin-left: auto; font-family: 'Jua', sans-serif; font-size: 21px; color: #5E7A3E">3 / 9</span>
+</div>
+<svg aria-hidden="true" width="34" height="22" viewBox="0 0 34 22" style="align-self: center; opacity: 0.55"><path d="M6 20 V8 L10 2 L14 7 H20 L24 2 L28 8 V20 Z" fill="none" stroke="#A8BF85" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="13" cy="13" r="1.3" fill="#A8BF85"></circle><circle cx="21" cy="13" r="1.3" fill="#A8BF85"></circle></svg>
+</div>
+
+<button aria-label="메뉴" style="position: absolute; right: 24px; top: 24px; transform: scale(0.85); transform-origin: top right; width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(180deg, #A9C27F, #8BA862); border: 2px solid #6F8D4C; box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 0 #6F8D4C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg>
+</button>
+
+<div style="position: absolute; left: 24px; bottom: 24px; transform: scale(0.85); transform-origin: bottom left; display: flex; padding: 8px; background: #FFFBF0; border: 2.5px solid #D8C9AE; border-radius: 22px; box-shadow: 0 6px 18px rgba(92,74,58,0.18)">
+<button style="{{s0}}" onClick="{{p0}}"><span style="position: absolute; left: 9px; top: 5px; font-family: 'Jua', sans-serif; font-size: 12px; color: #B9A88C">1</span>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6E5A45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-9" stroke="#B8956C" stroke-width="2.2"></path><path d="M7 13c-2 0-3-1.6-2.4-3.4C4.2 7.6 5.8 6 7.8 6.2 8.6 4 11 3.2 12.8 4.2c1.6-.8 3.8 0 4.4 1.8 2 .2 3.2 2 2.6 3.8.4 1.8-.8 3.2-2.8 3.2z" fill="#F4CFCB"></path></svg>
+<span style="{{l0}}">먼지떨이</span></button>
+
+<button style="{{s1}}" onClick="{{p1}}"><span style="position: absolute; left: 9px; top: 5px; font-family: 'Jua', sans-serif; font-size: 12px; color: #B9A88C">2</span>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6E5A45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="10" rx="3" fill="#F6E3A8"></rect><path d="M3.5 8h17v3.5h-17z" fill="#B9CD98"></path></svg>
+<span style="{{l1}}">스펀지</span></button>
+</div>
+
+
+<button style="position: absolute; right: 82px; top: 24px; transform: scale(0.85); transform-origin: top right; height: 50px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 16px; background: linear-gradient(180deg, #A9C27F, #8BA862); border: 2px solid #6F8D4C; box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 0 #6F8D4C; font-family: 'Jua', sans-serif; font-size: 17px; color: #FFFFFF; text-shadow: 0 1px 0 #6F8D4C; cursor: pointer; padding-right: 14px; padding-left: 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"></path></svg>
+<span>힌트</span> <span style="font-size: 13px; padding: 0 7px; border: 1.5px solid rgba(255,255,255,0.85); border-radius: 6px">H</span>
+</button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const zones = [
+      { name: '소파 주변', pct: 100 },
+      { name: '책장', pct: 72 },
+      { name: '창가', pct: 40 }
+    ].map((z) => ({
+      name: z.name,
+      label: z.pct === 100 ? '완료' : z.pct + '%',
+      barStyle: 'height: 100%; width: ' + z.pct + '%; border-radius: 999px; background: ' + (z.pct === 100 ? '#E8C06A' : '#8FA868')
+    }));
+    const sel = this.state.sel ?? 0;
+    const base = 'position: relative; width: 96px; height: 84px; box-sizing: border-box; padding-top: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: none; border-radius: 16px; cursor: pointer; font-family: inherit; ';
+    const style = (i) => base + (i === sel ? 'background: #EEF3E2;' : 'background: transparent;');
+    const label = (i) => "font-family: 'Jua', sans-serif; font-size: 13px; letter-spacing: 0.03em; color: " + (i === sel ? '#5E7A3E' : '#8C7A64') + ';';
+    return {
+      zones,
+      s0: style(0), s1: style(1), s2: style(2), s3: style(3),
+      l0: label(0), l1: label(1), l2: label(2), l3: label(3),
+      p0: () => this.setState({ sel: 0 }), p1: () => this.setState({ sel: 1 }),
+      p2: () => this.setState({ sel: 2 }), p3: () => this.setState({ sel: 3 })
+    };
+  }
+}
+</script>
+</body>
+</html>

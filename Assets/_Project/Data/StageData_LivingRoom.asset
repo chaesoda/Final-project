@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1010a9fab65ac447812e082151764cd, type: 3}
+  m_Name: StageData_LivingRoom
+  m_EditorClassIdentifier: Assembly-CSharp::StageData
+  walkSpeed: 3
+  runSpeed: 4.8
+  sneakSpeed: 1.5
+  toolRange: 2
+  dustCount: 6
+  dustTimePerPoint: 0.6
+  stainTimePerPoint: 2
+  hintThreshold: 0.9
+  snapPositionTolerance: 0.3
+  snapAngleTolerance: 35
+  exactPositionTolerance: 0.3
+  exactAngleTolerance: 35
+  napDuration: 30
+  curiousWarningDuration: 1.5
+  prankDuration: 2
+  satisfiedDuration: 5
+  mischiefPerSecond: 1.6
+  mischiefAfterPrank: 20
+  fastPrankMode: 0
+  fastNapDuration: 8
+  fastMischiefPerSecond: 6
+  fastSatisfiedDuration: 3
+  prankCleanupWindow: 8
+  maxZoneProgressLoss: 0.06
+  petRange: 1.5

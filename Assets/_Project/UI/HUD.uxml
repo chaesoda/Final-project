@@ -1,0 +1,67 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- 인게임 HUD. 디자인 원본: Design/Main.dc.html (1280×720). 크기 0.85배는 PanelSettings 기준 해상도 1506×847로 처리 -->
+    <Style src="HUD.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
+
+        <!-- 왼쪽 위: 청소 목록 카드 (바깥 링 = green-light 5px) -->
+        <ui:VisualElement name="checklist" class="card-ring checklist" picking-mode="Ignore">
+            <ui:VisualElement class="card" picking-mode="Ignore">
+                <ui:Label text="거실 청소" class="card-title jua mb11" picking-mode="Ignore" />
+                <ui:VisualElement class="dash mb11" picking-mode="Ignore" />
+                <!-- 구역 행은 UIHud가 ZoneProgress 목록으로 채운다 -->
+                <ui:VisualElement name="zone-list" class="zone-list mb11" picking-mode="Ignore" />
+                <ui:VisualElement class="dash mb11" picking-mode="Ignore" />
+                <ui:VisualElement class="arrange-row mb11" picking-mode="Ignore">
+                    <ui:VisualElement name="icon-box" class="icon icon-box" picking-mode="Ignore" />
+                    <ui:Label text="정리한 물건" class="arrange-label jua" picking-mode="Ignore" />
+                    <ui:Label name="arrange-count" text="0 / 9" class="arrange-count jua" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="icon-cat-doodle" class="icon icon-cat-doodle" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 오른쪽 위: 힌트 버튼 + 메뉴 버튼 -->
+        <ui:Button name="hint-button" class="green-btn hint-button">
+            <ui:VisualElement name="icon-hint" class="icon icon-hint" picking-mode="Ignore" />
+            <ui:Label text="힌트" class="hint-text jua" picking-mode="Ignore" />
+            <ui:Label text="H" class="hint-key jua" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="menu-button" class="green-btn menu-button">
+            <ui:VisualElement name="icon-menu" class="icon icon-menu" picking-mode="Ignore" />
+        </ui:Button>
+
+        <!-- 가운데: 조준점 + 조준 안내 문구 -->
+        <ui:VisualElement name="crosshair" class="crosshair" picking-mode="Ignore" />
+        <ui:VisualElement name="prompt" class="prompt" picking-mode="Ignore">
+            <ui:Label name="prompt-text" class="prompt-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- 위 가운데: 토스트 (분홍 카드, 종 아이콘 없음) -->
+        <ui:VisualElement name="toast" class="toast pink-card" picking-mode="Ignore">
+            <ui:Label name="toast-text" class="toast-text jua" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- 월드 위치를 따라다니는 정리 힌트 말풍선 -->
+        <ui:VisualElement name="bubble" class="bubble pink-card" picking-mode="Ignore">
+            <ui:VisualElement class="bubble-bell" picking-mode="Ignore">
+                <ui:VisualElement name="icon-bell" class="icon icon-bell" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label text="정리 힌트" class="bubble-title jua" picking-mode="Ignore" />
+            <ui:Label name="bubble-text" text="조금 왼쪽!" class="bubble-text jua" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- 왼쪽 아래: 도구 독 (2칸) -->
+        <ui:VisualElement name="tool-dock" class="tool-dock" picking-mode="Ignore">
+            <ui:VisualElement name="tool-slot-0" class="tool-slot" picking-mode="Ignore">
+                <ui:Label text="1" class="tool-key jua" picking-mode="Ignore" />
+                <ui:VisualElement name="icon-duster" class="icon icon-duster" picking-mode="Ignore" />
+                <ui:Label name="tool-label-0" text="먼지떨이" class="tool-label jua" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tool-slot-1" class="tool-slot" picking-mode="Ignore">
+                <ui:Label text="2" class="tool-key jua" picking-mode="Ignore" />
+                <ui:VisualElement name="icon-sponge" class="icon icon-sponge" picking-mode="Ignore" />
+                <ui:Label name="tool-label-1" text="스펀지" class="tool-label jua" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,150 @@
+/* 클리어 화면. 값은 Design/Clear.dc.html의 style 값.
+   디자인에서 가운데(left 640) 기준인 요소는 left: 50% + translate로, 위치 px는 ÷0.85 (기준 해상도 1506×847)
+   축소(scale 0.85)가 걸리지 않은 장식(반짝이, 고양이 메모 위치)은 크기도 ÷0.85 */
+
+.clear-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0);   /* 투명: 정리된 방이 그대로 보이게 (디자인의 크림 배경 #F8F0DF 대신) */
+    -unity-font-definition: url("Fonts/GowunDodum-Regular SDF.asset");
+    color: #5C4A3A;
+}
+.jua { -unity-font-definition: url("Fonts/Jua-Regular SDF.asset"); }
+.mb14 { margin-bottom: 14px; }
+
+/* 반짝이 (가운데 640 기준 x 차이 ÷0.85) */
+.sparkle { position: absolute; left: 50%; background-image: url("Icons/icon-sparkle.png"); -unity-background-scale-mode: scale-to-fit; }
+.sparkle-0 { margin-left: -259px; top: 155px; width: 62px; height: 67px; rotate: 21deg; -unity-background-image-tint-color: #C9D8B0; }
+.sparkle-1 { margin-left: 160px; top: 104px; width: 35px; height: 40px; rotate: 12deg; -unity-background-image-tint-color: #C9D8B0; }
+.sparkle-2 { margin-left: 354px; top: 620px; width: 29px; height: 35px; rotate: -21deg; -unity-background-image-tint-color: #E8D7A8; }
+
+/* 제목 (위 124 → 146) */
+.title-group {
+    position: absolute;
+    left: 50%; top: 146px;
+    translate: -50% 0;
+    align-items: center;
+}
+.clear-title {
+    font-size: 64px;
+    color: #6F8D4C;
+    padding: 0; margin: 0;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: #FFFFFF;
+}
+.ribbon {
+    margin-top: 10px;
+    padding: 6px 40px;
+    background-color: #9BB672;
+    border-width: 2px;
+    border-color: #6F8D4C;
+    border-radius: 10px;
+    font-size: 22px;
+    letter-spacing: 1.8px;
+    color: #FFFFFF;
+}
+
+/* 점수 카드 (위 244 → 287, 바깥 링 6px) */
+.score-ring {
+    position: absolute;
+    left: 50%; top: 281px;
+    translate: -50% 0;
+    padding: 6px;
+    background-color: #EEF3E2;
+    border-radius: 46px;
+}
+.score-card {
+    width: 540px;
+    padding: 30px 34px 22px 34px;
+    background-color: #FFFBF0;
+    border-width: 3px;
+    border-color: #9DB57A;
+    border-radius: 40px;
+    align-items: center;
+}
+.stars { flex-direction: row; }
+.star { width: 48px; height: 48px; margin: 0 5px; -unity-background-scale-mode: scale-to-fit; background-image: url("Icons/icon-star-off.png"); }
+.star--on { background-image: url("Icons/icon-star-on.png"); }
+
+.score-row { flex-direction: row; align-items: flex-end; }
+.score-sub { font-size: 16px; color: #8C7A64; padding: 0 0 6px 0; margin: 0 4px; }
+.score-value { font-size: 50px; color: #5E7A3E; padding: 0; margin: 0 4px; }
+
+.dash { align-self: stretch; flex-direction: row; justify-content: space-between; height: 2px; overflow: hidden; }
+.dash-seg { width: 6px; height: 2px; background-color: #D6E0C2; flex-shrink: 0; }
+
+.detail-list { align-self: stretch; }
+.detail-row { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+.detail-row--second { margin-top: 10px; }
+.detail-left { flex-direction: row; align-items: flex-end; }
+.detail-name { font-size: 16px; padding: 0; margin: 0; }
+.detail-sub { font-size: 14px; color: #8C7A64; padding: 0 0 1px 0; margin: 0 0 0 5px; }
+.detail-score { font-size: 16px; color: #5E7A3E; padding: 0; margin: 0; }
+
+.icon-cat-doodle { width: 34px; height: 22px; opacity: 0.6; background-image: url("Icons/icon-cat-doodle.png"); -unity-background-scale-mode: scale-to-fit; }
+
+/* 고양이의 한마디 (853, 232 → 가운데 + 251, 273). rotate 7° + scale 0.85, 왼쪽 위 기준 */
+.cat-memo {
+    position: absolute;
+    left: 50%; top: 273px;
+    margin-left: 251px;
+    width: 220px;
+    padding: 18px 16px 14px 16px;
+    background-color: #FFF7F4;
+    border-width: 2px;
+    border-bottom-width: 4px;
+    border-color: #E9AFAB;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 33px;
+    border-bottom-left-radius: 36px;
+    align-items: center;
+    rotate: 7deg;
+    transform-origin: left top;
+}
+.memo-bell {
+    position: absolute;
+    left: -15px; top: -25px;
+    width: 48px; height: 48px;
+    border-radius: 24px;
+    background-color: #EFA9A5;
+    align-items: center;
+    justify-content: center;
+}
+.memo-bell-icon { width: 35px; height: 30px; background-image: url("Icons/icon-bell.png"); -unity-background-scale-mode: scale-to-fit; }
+.memo-title { font-size: 13px; letter-spacing: 0.8px; color: #D9817C; padding: 0; margin: 0; }
+.memo-text { font-size: 18px; color: #5C4A3A; margin: 6px 0 0 0; padding: 0; -unity-text-align: middle-center; -unity-paragraph-spacing: 0; }
+
+/* 버튼 (아래 140 → 165) */
+.button-row {
+    position: absolute;
+    left: 50%; bottom: 165px;
+    translate: -50% 0;
+    flex-direction: row;
+    align-items: center;
+}
+.sub-btn {
+    margin: 0 7px;
+    padding: 13px 26px;
+    background-color: #FFFBF0;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: #D8C9AE;
+    border-radius: 28px;   /* 999px 대신 높이의 절반 */
+    font-size: 18px;
+    color: #6E5A45;
+}
+.sub-btn:hover { background-color: #FFFFFF; }
+.main-btn {
+    margin: 0 7px;
+    padding: 16px 40px;
+    background-color: #9BB672;
+    border-width: 2px;
+    border-bottom-width: 6px;
+    border-color: #6F8D4C;
+    border-radius: 34px;
+    font-size: 24px;
+    color: #FFFFFF;
+}
+.main-btn:hover { background-color: #A9C27F; }
+.main-btn:active, .sub-btn:active { translate: 0 2px; }

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc89781676c78d4d9b5a94d55377336, type: 3}
+  m_Name: SfxBank
+  m_EditorClassIdentifier: Assembly-CSharp::SfxBank
+  scrub: {fileID: 8300000, guid: b7cc0572f05701d43af8bfb95486dbc4, type: 3}
+  dirtGone: {fileID: 8300000, guid: b76a1dc9c5e0dc743ad8cd2a93705127, type: 3}
+  zoneDone: {fileID: 8300000, guid: d855245ff599a3e42b381d8d168be790, type: 3}
+  snap: {fileID: 8300000, guid: 29d6e91078994e04c94c269596c630d8, type: 3}
+  curtain: {fileID: 8300000, guid: fafd70a8de8153646b77b7ab1e68713b, type: 3}
+  clear: {fileID: 8300000, guid: 35311593dcc233243aab67e022ca2ad9, type: 3}
+  click: {fileID: 8300000, guid: 585d41ee5ef49db42a35db0b9fcd1bec, type: 3}
+  catMeow: {fileID: 8300000, guid: ac60af091d8ffb543b0a3d0ab0b8f865, type: 3}
+  catMeow2: {fileID: 8300000, guid: 67d91b021e9c3af43a658b7292e24b1e, type: 3}
+  scrubDuster: {fileID: 8300000, guid: 037a8edcae11cfd4199496a6ea78f2f0, type: 3}
+  snapBook: {fileID: 8300000, guid: 91d97a07317891043bbc81ffdcd12dc4, type: 3}
+  snapMug: {fileID: 8300000, guid: 9642aaf9d0a4b9043bcb32669dd5900e, type: 3}
+  toast: {fileID: 8300000, guid: 845c92097cb6945478018272150ae4b0, type: 3}
+  arrangeHint: {fileID: 8300000, guid: 0c4995c1d238a454bbb9e25f25458435, type: 3}
+  titleBgm: {fileID: 8300000, guid: de5463a0983e9524fa786993c2278db9, type: 3}
+  master: 0.5
+  scrubVolume: 0.35
+  catMeowVolume: 0.7
+  toastVolume: 0.5
+  bgmVolume: 0.35

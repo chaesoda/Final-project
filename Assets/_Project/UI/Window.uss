@@ -1,0 +1,109 @@
+/* 메뉴(일시정지) 창과 조작 방법 창 (UI_Spec 5-2). 값은 Design/Pause.dc.html, Controls.dc.html 그대로.
+   1280×720 기준 PanelSettings(Title.PanelSettings)에서 쓰므로 디자인 px 그대로.
+   버튼 모양(.main-btn / .sub-btn)과 글꼴(.jua)은 Clear.uss를 다시 쓰고 크기만 덮어쓴다.
+   USS에는 box-shadow가 없어서 카드 바깥 링(#EEF3E2 6px)은 감싸는 요소(.win-ring)의 배경으로 그린다 */
+
+.win-overlay {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(92, 74, 58, 0.42);
+    align-items: center;
+    justify-content: center;
+    -unity-font-definition: url("Fonts/GowunDodum-Regular SDF.asset");
+    color: #5C4A3A;
+}
+
+/* 바깥 링 = 6px 연두 테두리 */
+.win-ring {
+    padding: 6px;
+    background-color: #EEF3E2;
+    border-radius: 38px;    /* 카드 32 + 링 6 */
+}
+
+/* 카드: Clear.uss .score-card와 같은 크림 바탕 + 초록 테두리, 모서리만 32 */
+.win-card {
+    background-color: #FFFBF0;
+    border-width: 3px;
+    border-color: #9DB57A;
+    border-radius: 32px;
+    align-items: center;
+}
+
+.win-title {
+    color: #6F8D4C;
+    padding: 0;
+    /* 디자인의 흰 외곽선(text-shadow)은 크림 바탕 위라 안 보이고, 동적 글꼴 아틀라스에서 옆 글자 조각이 번져서 뺐다 */
+}
+
+/* 오른쪽 위 X 버튼 (선 두 개를 돌려서 X) */
+.win-x {
+    position: absolute;
+    right: 18px; top: 18px;
+    width: 40px; height: 40px;
+    margin: 0; padding: 0;
+    background-color: #F6EEE2;
+    border-width: 2px;
+    border-color: #E6DCC8;
+    border-radius: 12px;
+}
+.win-x:hover { background-color: #FFFFFF; }
+.win-x-line {
+    position: absolute;
+    left: 9px; top: 16.7px;
+    width: 18px; height: 2.6px;
+    border-radius: 1.3px;
+    background-color: #8C7A64;
+}
+.win-x-line--a { rotate: 45deg; }
+.win-x-line--b { rotate: -45deg; }
+
+/* ---- 메뉴 ---- */
+.pause-card { width: 400px; padding: 40px 44px 36px 44px; }
+.pause-title { font-size: 40px; margin: 0 0 24px 0; }       /* margin 10 + gap 14 */
+.pause-main {
+    width: 100%; height: 60px;
+    margin: 0 0 14px 0; padding: 0;
+    border-radius: 20px;
+    border-bottom-width: 6px;
+    font-size: 22px;
+}
+.pause-sub {
+    width: 100%; height: 56px;
+    margin: 0 0 14px 0; padding: 0;
+    border-radius: 20px;
+    font-size: 20px;
+}
+.pause-note { font-size: 14px; color: #A8957C; margin: 8px 0 0 0; padding: 0; }
+
+/* ---- 조작 방법 ---- */
+.controls-card { width: 720px; padding: 36px 44px 30px 44px; }
+.controls-title { font-size: 36px; margin: 0 0 18px 0; }
+.controls-cols { width: 100%; flex-direction: row; }
+.controls-col { flex-grow: 1; flex-basis: 0; }
+.controls-col--left { margin-right: 32px; }
+.controls-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 9px 0;
+}
+.controls-key {
+    min-width: 116px;
+    margin: 0 14px 0 0;
+    padding: 4px 10px;
+    background-color: #EEF3E2;
+    border-width: 1.5px;
+    border-color: #C9D8B0;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #5E7A3E;
+    -unity-text-align: middle-center;
+}
+.controls-desc { font-size: 16px; margin: 0; padding: 0; }
+.controls-col .dash-seg { background-color: #E6EBD9; }   /* 2px 점선 */
+.controls-ok {
+    width: 220px; height: 54px;
+    margin: 22px 0 0 0; padding: 0;
+    border-radius: 18px;
+    border-bottom-width: 6px;
+    font-size: 20px;
+}

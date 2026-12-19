@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="Controls" src="Controls.uxml" />
+    <!-- 타이틀 화면. 디자인 원본: Design/Title.dc.html (1280×720). 전용 PanelSettings가 1280×720 기준이라 디자인 px 그대로 -->
+    <!-- 버튼 모양(.main-btn / .sub-btn)과 글꼴(.jua)은 Clear.uss를 다시 쓰고, 크기만 Title.uss에서 덮어쓴다 -->
+    <Style src="Clear.uss" />
+    <Style src="Title.uss" />
+    <ui:VisualElement name="title-root" class="title-root">
+        <!-- 왼쪽 크림색 그라데이션 (불투명 → 투명) -->
+        <ui:VisualElement class="title-fade" picking-mode="Ignore" />
+
+        <!-- 반짝이 3개 -->
+        <ui:VisualElement class="title-sparkle title-sparkle-0" picking-mode="Ignore" />
+        <ui:VisualElement class="title-sparkle title-sparkle-1" picking-mode="Ignore" />
+        <ui:VisualElement class="title-sparkle title-sparkle-2" picking-mode="Ignore" />
+
+        <ui:VisualElement class="title-column">
+            <ui:VisualElement name="title-logo" class="title-logo" picking-mode="Ignore" />
+            <ui:VisualElement class="title-buttons">
+                <ui:Button name="start-button" text="시작하기" class="main-btn jua title-main" />
+                <ui:Button name="controls-button" text="조작 방법" class="sub-btn jua title-sub" />
+                <ui:Button name="quit-button" text="종료" class="sub-btn jua title-sub" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 조작 방법 창: 게임 메뉴와 같은 Controls.uxml (처음엔 숨김) -->
+        <ui:Instance template="Controls" name="controls-instance" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
+    </ui:VisualElement>
+</ui:UXML>
